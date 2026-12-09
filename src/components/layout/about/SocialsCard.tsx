@@ -4,13 +4,17 @@ import { ABOUT } from "@/data/about"
 import { revealFromCenter } from "@/lib/motion"
 import ContactModal from "@/components/ui/ContactModal"
 import SocialLink from "@/components/ui/SocialLink"
+import BrazilStripes from "@/components/ui/BrazilStripes"
 
 const SocialsCard = ({ index }: { index: number }) => {
     const [contactOpen, setContactOpen] = useState(false)
 
     return (
         <motion.div {...revealFromCenter(index)} className="card flex flex-col p-6">
-            <h3 className="mb-auto text-lg">Redes</h3>
+            <div className="mb-auto flex items-center justify-between">
+                <h3 className="text-lg">Redes</h3>
+                <BrazilStripes />
+            </div>
 
             <div className="mt-4 flex flex-col gap-2">
                 {ABOUT.socials.map((social) =>
